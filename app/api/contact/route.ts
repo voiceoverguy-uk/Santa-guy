@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { ContactInputError, ContactRateLimiter, readContactInput } from "@/lib/contactInput";
 
 function escapeHtml(str: string): string {
   return str
@@ -10,22 +11,7 @@ function escapeHtml(str: string): string {
     .replace(/'/g, "&#039;");
 }
 
-const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
-const RATE_LIMIT = 5;
-const RATE_WINDOW = 60 * 60 * 1000;
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const entry = rateLimitMap.get(ip);
-
-  if (!entry || now > entry.resetTime) {
-    rateLimitMap.set(ip, { count: 1, resetTime: now + RATE_WINDOW });
-    return false;
-  }
-
-  entry.count++;
-  return entry.count > RATE_LIMIT;
-}
+const rateLimiter = new ContactRateLimiter();
 
 function buildEmailHtml(safeName: string, safeEmail: string, safeReason: string, safeMessage: string): string {
   return `
@@ -99,14 +85,14 @@ export async function POST(request: Request) {
       request.headers.get("x-real-ip") ||
       "unknown";
 
-    if (isRateLimited(ip)) {
+    if (rateLimiter.isLimited(ip)) {
       return NextResponse.json(
         { error: "Too many requests. Please try again later." },
         { status: 429 }
       );
     }
 
-    const body = await request.json();
+    const body = await readContactInput(request);
     const { name, email, reason, message, website } = body;
 
     if (website) {
@@ -184,6 +170,9 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true });
   } catch (error) {
+    if (error instanceof ContactInputError) {
+      return NextResponse.json({ error: error.message }, { status: error.status });
+    }
     console.error("Contact form error:", error);
     return NextResponse.json(
       { error: "Failed to send message. Please try again or email us directly." },

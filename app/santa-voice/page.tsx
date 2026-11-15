@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     "Hire the UK's leading Santa voice. Guy Harris provides Father Christmas voiceovers for TV, radio, events, personalised messages and festive campaigns.",
   alternates: { canonical: "https://www.santaguy.co.uk/santa-voice" },
   openGraph: {
+    images: ["/santa-guy-logo-og.png"],
     title: "Santa Voice | Hire the Voice of Father Christmas",
     description:
       "Hire the UK's leading Santa voice. Guy Harris provides Father Christmas voiceovers for TV, radio, events, personalised messages and festive campaigns.",
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
+    images: ["/santa-guy-logo-og.png"],
     card: "summary_large_image",
     title: "Santa Voice | Hire the Voice of Father Christmas",
     description:

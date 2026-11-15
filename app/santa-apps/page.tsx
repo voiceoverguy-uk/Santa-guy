@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     "6 free Christmas apps for iOS featuring the Voice of Father Christmas. Download Santa Radio, Santa Voicemail, Santa Messages, Santa Dash and more festive fun voiced by Guy Harris.",
   alternates: { canonical: "https://www.santaguy.co.uk/santa-apps" },
   openGraph: {
+    images: ["/santa-guy-logo-og.png"],
     title: "Santa Apps | Christmas Apps Featuring Santa",
     description:
       "6 free Christmas apps for iOS featuring the Voice of Father Christmas. Download Santa Radio, Santa Voicemail, Santa Messages, Santa Dash and more festive fun voiced by Guy Harris.",
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
+    images: ["/santa-guy-logo-og.png"],
     card: "summary_large_image",
     title: "Santa Apps | Christmas Apps Featuring Santa",
     description:
@@ -268,7 +270,7 @@ export default function SantaAppsPage() {
             >
               Santa Text Alerts
             </Link>{" "}
-            pages for more free festive downloads. Learn more about{" "}
+            pages for ringtones and current alert-tone availability. Learn more about{" "}
             <Link
               href="/guy-harris-santa-voice"
               className="text-santa-red hover:text-santa-red-dark font-medium"

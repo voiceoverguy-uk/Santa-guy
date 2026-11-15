@@ -8,24 +8,26 @@ import StructuredData from "@/components/StructuredData";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Santa Text Alerts | Festive Messages from Santa",
+    absolute: "Santa Text Alerts | Notification Tones Currently Unavailable",
   },
   description:
-    "Sign up for festive Santa text alerts and Christmas messages from the voice of Father Christmas, Guy Harris.",
+    "Santa notification tones voiced by Guy Harris. Downloads are currently unavailable. This is not an SMS signup service.",
   alternates: { canonical: "https://www.santaguy.co.uk/santa-text-alerts" },
   openGraph: {
-    title: "Santa Text Alerts | Festive Messages from Santa",
+    images: ["/santa-guy-logo-og.png"],
+    title: "Santa Text Alerts | Notification Tones Currently Unavailable",
     description:
-      "Sign up for festive Santa text alerts and Christmas messages from the voice of Father Christmas, Guy Harris.",
+      "Santa notification tones voiced by Guy Harris. Downloads are currently unavailable. This is not an SMS signup service.",
     url: "https://www.santaguy.co.uk/santa-text-alerts",
     siteName: "SantaGuy",
     type: "website",
   },
   twitter: {
+    images: ["/santa-guy-logo-og.png"],
     card: "summary_large_image",
-    title: "Santa Text Alerts | Festive Messages from Santa",
+    title: "Santa Text Alerts | Notification Tones Currently Unavailable",
     description:
-      "Sign up for festive Santa text alerts and Christmas messages from the voice of Father Christmas, Guy Harris.",
+      "Santa notification tones voiced by Guy Harris. Downloads are currently unavailable. This is not an SMS signup service.",
     site: "@voiceoverman",
     creator: "@voiceoverman",
   },
@@ -33,20 +35,16 @@ export const metadata: Metadata = {
 
 const pageSchema = {
   "@context": "https://schema.org",
-  "@type": "Service",
+  "@type": "WebPage",
   name: "Santa Text Alerts",
-  description: "Sign up for festive Santa text alerts and Christmas messages from the voice of Father Christmas, Guy Harris.",
+  description: "Santa notification tones voiced by Guy Harris. Downloads are currently unavailable. This is not an SMS signup service.",
   url: "https://www.santaguy.co.uk/santa-text-alerts",
-  provider: {
+  about: {
     "@type": "Person",
     "@id": "https://www.santaguy.co.uk/guy-harris-santa-voice#person",
     name: "Guy Harris",
     alternateName: "Santa Guy",
     url: "https://www.santaguy.co.uk/guy-harris-santa-voice",
-  },
-  areaServed: {
-    "@type": "Country",
-    name: "United Kingdom",
   },
 };
 
@@ -77,7 +75,7 @@ export default function SantaTextAlertsPage() {
 
       <Hero
         title="Santa Text Alerts"
-        subtitle="Make every message notification festive with free Santa text alert tones featuring the real voice of Santa. Download and set as your notification sound."
+        subtitle="Festive notification tones featuring the voice of Santa, Guy Harris. Downloads are currently unavailable. This page is about sounds for your phone, not an SMS signup service."
         compact
       />
 
@@ -96,13 +94,13 @@ export default function SantaTextAlertsPage() {
                 icon: Bell,
               },
               {
-                title: "Easy to Use",
-                description: "Simple download and setup. Works on most smartphones and devices.",
+                title: "Phone Notifications",
+                description: "These tones are intended as notification sounds, not messages sent to your phone.",
                 icon: Smartphone,
               },
               {
-                title: "Multiple Options",
-                description: "Choose from a range of different Santa alert sounds to match your mood.",
+                title: "Currently Unavailable",
+                description: "There are no alert-tone downloads available on this page.",
                 icon: Music,
               },
             ].map((item) => (
@@ -120,10 +118,10 @@ export default function SantaTextAlertsPage() {
           </div>
 
           <div className="bg-santa-cream rounded-xl p-8 text-center">
-            <h3 className="text-lg font-semibold text-gray-900 mb-3">Downloads Coming Soon</h3>
+            <h3 className="text-lg font-semibold text-gray-900 mb-3">Downloads Currently Unavailable</h3>
             <p className="text-gray-600 text-sm max-w-lg mx-auto">
-              Santa text alert tones will be available for free download shortly.
-              In the meantime, check out the Santa Ringtones for full-length festive ringtones.
+              Santa text alert tones are not currently available to download, and no release date is confirmed.
+              You can still browse the separate Santa Ringtones collection.
             </p>
             <Link
               href="/santa-ringtones"
@@ -146,7 +144,7 @@ export default function SantaTextAlertsPage() {
             <Link href="/santa-ringtones" className="text-santa-red hover:text-santa-red-dark font-medium">
               Santa Ringtones
             </Link>{" "}
-            for the full collection of free Christmas downloads. Learn more about{" "}
+            for other festive options. Learn more about{" "}
             <Link href="/guy-harris-santa-voice" className="text-santa-red hover:text-santa-red-dark font-medium">
               Guy Harris, the voice of Santa
             </Link>{" "}

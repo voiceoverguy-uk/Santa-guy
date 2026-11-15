@@ -75,14 +75,14 @@ export default function MiniRadioPlayer() {
 
         <button
           onClick={toggle}
-          aria-label={playing ? "Pause Santa Radio" : "Play Santa Radio"}
+          aria-label={loading ? "Cancel Santa Radio connection" : playing ? "Pause Santa Radio" : "Play Santa Radio"}
           className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors flex-shrink-0 ${
             playing
               ? "bg-white/10 hover:bg-white/20 text-white"
               : "bg-santa-red hover:bg-santa-red-dark text-white"
           } ${loading ? "animate-pulse" : ""}`}
         >
-          {playing ? (
+          {playing || loading ? (
             <Square size={12} fill="currentColor" />
           ) : (
             <Play size={12} fill="currentColor" className="ml-0.5" />

@@ -136,6 +136,7 @@ export default function ContactForm() {
           <input
             type="text"
             id="name"
+            maxLength={100}
             required
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -150,6 +151,7 @@ export default function ContactForm() {
           <input
             type="email"
             id="email"
+            maxLength={254}
             required
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -185,6 +187,7 @@ export default function ContactForm() {
         </label>
         <textarea
           id="message"
+          maxLength={5000}
           required
           rows={5}
           minLength={MIN_MESSAGE_LENGTH}

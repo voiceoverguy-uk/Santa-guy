@@ -7,7 +7,6 @@ const LEGACY_REDIRECTS: Record<string, string> = {
   "/contact-santa": "/contact-santa-guy",
   "/hello-world/santa-apps": "/santa-apps",
   "/hello-world/santa-voice-demo": "/santa-voice-demo",
-  "/hello-world": "/",
 };
 
 export function middleware(request: NextRequest) {
@@ -45,7 +44,7 @@ export function middleware(request: NextRequest) {
 
   const cleanPath = finalPath.toLowerCase();
   for (const [oldPath, newPath] of Object.entries(LEGACY_REDIRECTS)) {
-    if (cleanPath === oldPath || cleanPath.startsWith(oldPath + "/")) {
+    if (cleanPath === oldPath) {
       finalPath = newPath;
       needsRedirect = true;
       break;

@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     "Download festive Santa ringtones and Christmas sounds featuring the voice of Father Christmas by UK voice actor Guy Harris.",
   alternates: { canonical: "https://www.santaguy.co.uk/santa-ringtones" },
   openGraph: {
+    images: ["/santa-guy-logo-og.png"],
     title: "Santa Ringtones | Christmas Sounds from Santa",
     description:
       "Download festive Santa ringtones and Christmas sounds featuring the voice of Father Christmas by UK voice actor Guy Harris.",
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
+    images: ["/santa-guy-logo-og.png"],
     card: "summary_large_image",
     title: "Santa Ringtones | Christmas Sounds from Santa",
     description:

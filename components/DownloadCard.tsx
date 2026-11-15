@@ -72,7 +72,7 @@ export default function DownloadCard({
           </div>
         )}
         <div className="flex-1">
-          <h4 className="font-semibold text-gray-900 text-sm">{title}</h4>
+          <h3 className="font-semibold text-gray-900 text-sm">{title}</h3>
           {description && (
             <p className="text-xs text-gray-500 mt-1">{description}</p>
           )}

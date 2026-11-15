@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     "Listen to the official Santa voice of Guy Harris. Hear festive Father Christmas voiceovers used in TV, radio promotions and Christmas campaigns.",
   alternates: { canonical: "https://www.santaguy.co.uk/santa-voice-demo" },
   openGraph: {
+    images: ["/santa-guy-logo-og.png"],
     title: "Santa Voice Demo | Hear the Voice of Father Christmas",
     description:
       "Listen to the official Santa voice of Guy Harris. Hear festive Father Christmas voiceovers used in TV, radio promotions and Christmas campaigns.",
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
+    images: ["/santa-guy-logo-og.png"],
     card: "summary_large_image",
     title: "Santa Voice Demo | Hear the Voice of Father Christmas",
     description:

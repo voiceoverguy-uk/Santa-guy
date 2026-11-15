@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useRef, useState, useCallback, useEffect, type ReactNode } from "react";
+import { RadioPlayback } from "@/lib/radioPlayback";
 
 const STREAM_URL = "https://global.citrus3.com:8164/stream";
 
@@ -32,55 +33,41 @@ const RadioContext = createContext<RadioContextType>({
 });
 
 export function RadioProvider({ children }: { children: ReactNode }) {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const playbackRef = useRef<RadioPlayback | null>(null);
+  const volumeRef = useRef(1);
   const [playing, setPlaying] = useState(false);
   const [loading, setLoading] = useState(false);
   const [active, setActive] = useState(false);
   const [volume, setVolumeState] = useState(1);
   const [nowPlaying, setNowPlaying] = useState<NowPlaying | null>(null);
 
+  if (!playbackRef.current) {
+    playbackRef.current = new RadioPlayback(() => new Audio(STREAM_URL), (isPlaying, isLoading) => {
+      setPlaying(isPlaying);
+      setLoading(isLoading);
+    });
+  }
+
+  useEffect(() => () => playbackRef.current?.stop(), []);
+
   const setVolume = useCallback((v: number) => {
     const clamped = Math.max(0, Math.min(1, v));
     setVolumeState(clamped);
-    if (audioRef.current) {
-      audioRef.current.volume = clamped;
-    }
+    volumeRef.current = clamped;
+    playbackRef.current?.setVolume(clamped);
   }, []);
 
   const stop = useCallback(() => {
-    audioRef.current?.pause();
-    audioRef.current = null;
-    setPlaying(false);
-    setLoading(false);
+    playbackRef.current?.stop();
     setActive(false);
     setNowPlaying(null);
   }, []);
 
   const toggle = useCallback(() => {
-    if (playing) {
-      audioRef.current?.pause();
-      audioRef.current = null;
-      setPlaying(false);
-      setLoading(false);
-    } else {
-      const audio = new Audio(STREAM_URL);
-      audio.volume = volume;
-      audioRef.current = audio;
-      setLoading(true);
-      setActive(true);
-      audio.addEventListener("playing", () => {
-        setLoading(false);
-        setPlaying(true);
-      });
-      audio.addEventListener("error", () => {
-        setLoading(false);
-        setPlaying(false);
-      });
-      audio.play().catch(() => {
-        setLoading(false);
-      });
-    }
-  }, [playing, volume]);
+    setActive(true);
+    setNowPlaying(null);
+    playbackRef.current?.toggle(volumeRef.current);
+  }, []);
 
   useEffect(() => {
     if (!playing) return;

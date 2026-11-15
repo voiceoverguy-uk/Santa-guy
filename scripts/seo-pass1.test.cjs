@@ -167,7 +167,6 @@ test("specific legacy demo redirect wins before catchall, preserving queries and
     ["/hello-world/santa-apps", "/santa-apps"],
     ["/santa-message", "/santa-guy-message"],
     ["/contact-santa", "/contact-santa-guy"],
-    ["/hello-world/other", "/"],
   ]) {
     const response = middleware({
       nextUrl: { pathname: path, search: "?source=test" },

@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     "Contact Guy Harris, the UK's official Santa voice, to enquire about Santa voiceovers, Christmas campaigns, radio promotions or festive projects.",
   alternates: { canonical: "https://www.santaguy.co.uk/contact-santa-guy" },
   openGraph: {
+    images: ["/santa-guy-logo-og.png"],
     title: "Contact Santa | Enquire About Santa Voiceovers",
     description:
       "Contact Guy Harris, the UK's official Santa voice, to enquire about Santa voiceovers, Christmas campaigns, radio promotions or festive projects.",
@@ -20,7 +21,8 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
-    card: "summary",
+    images: ["/santa-guy-logo-og.png"],
+    card: "summary_large_image",
     title: "Contact Santa | Enquire About Santa Voiceovers",
     description:
       "Contact Guy Harris, the UK's official Santa voice, to enquire about Santa voiceovers, Christmas campaigns, radio promotions or festive projects.",

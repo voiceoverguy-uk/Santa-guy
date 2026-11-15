@@ -19,10 +19,10 @@ export default function SantaRadioPlayer() {
         <div className="absolute inset-0 bg-black/40" />
         <button
           onClick={toggle}
-          aria-label={playing ? "Pause Santa Radio" : "Play Santa Radio"}
+          aria-label={loading ? "Cancel Santa Radio connection" : playing ? "Pause Santa Radio" : "Play Santa Radio"}
           className={`relative z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 bg-santa-red text-white ${loading ? "animate-pulse" : ""}`}
         >
-          {playing ? (
+          {playing || loading ? (
             <Pause className="w-10 h-10 sm:w-12 sm:h-12" fill="currentColor" />
           ) : (
             <Play className="w-10 h-10 sm:w-12 sm:h-12 ml-1" fill="currentColor" />
