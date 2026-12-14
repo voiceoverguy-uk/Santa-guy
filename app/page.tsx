@@ -66,7 +66,7 @@ const services = [
     title: "Personalised Santa Videos",
     description: (
       <>
-        Bespoke <a href="/santa-guy-message" className="text-santa-red hover:text-santa-red-dark font-medium transition-colors">personalised Santa messages</a> via Festive Studio. Perfect for brands, events, and special occasions.
+        Make a <a href="https://www.santaradio.co.uk/free-santa-message" className="text-santa-red hover:text-santa-red-dark font-medium transition-colors">free personalised Santa message</a> or explore <a href="https://www.santaradio.co.uk/bespoke-santa-messages" className="text-santa-red hover:text-santa-red-dark font-medium transition-colors">bespoke messages for Kids and Dad</a> on SantaRadio.co.uk.
       </>
     ),
   },

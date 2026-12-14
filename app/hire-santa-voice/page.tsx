@@ -91,7 +91,7 @@ const serviceSchema = {
           "@type": "Service",
           name: "Personalised Santa Videos",
           serviceType: "Personalised Santa Messages",
-          description: "Bespoke personalised video messages from Santa through Festive Studio.",
+          description: "Bespoke personalised Santa messages for Kids and Dad through Santa Radio.",
         },
       },
     ],
@@ -184,9 +184,7 @@ const services = [
     title: "Personalised Santa Videos",
     description: (
       <>
-        Bespoke personalised video messages from Santa through{" "}
-        <a href="https://festivestudio.com" target="_blank" rel="noopener noreferrer" className="text-santa-red hover:text-santa-red-dark font-medium transition-colors">Festive Studio</a>.
-        Join Santa for a personalised tour around the North Pole! Meet the Elves and visit the toy workshop!
+        Looking for a message for your family? <a href="https://www.santaradio.co.uk/free-santa-message" className="text-santa-red hover:text-santa-red-dark font-medium transition-colors">Make a free personalised Santa message</a> or choose a <a href="https://www.santaradio.co.uk/bespoke-santa-messages" className="text-santa-red hover:text-santa-red-dark font-medium transition-colors">bespoke Kids or Dad message</a> on SantaRadio.co.uk.
       </>
     ),
     icon: Video,
@@ -195,9 +193,9 @@ const services = [
     badge: "PERSONALISED VIDEO",
     features: [
       "Personalised Santa video messages",
-      "Amazing high quality Santa film",
-      "Your children's names mentioned",
-      "Available for immediate download",
+      "Free name-personalised message",
+      "Bespoke messages for Kids and Dad",
+      "Messages to download and share",
     ],
   },
 ];

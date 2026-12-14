@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CalendarDays, PoundSterling, Star, ExternalLink } from "lucide-react";
+import { CalendarDays, PoundSterling, Star } from "lucide-react";
 import Hero from "@/components/Hero";
 import SectionHeading from "@/components/SectionHeading";
 import CTASection from "@/components/CTASection";
@@ -8,15 +8,15 @@ import StructuredData from "@/components/StructuredData";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Santa Message | Order a Christmas Santa call today",
+    absolute: "Personalised Santa Messages | SantaGuy",
   },
   description:
-    "Guy Harris, the UK's most recognisable Santa voice, delivers personalised Santa messages and Santa calls that delight children and adults alike.",
+    "Make a free personalised message from Santa or choose a bespoke Kids or Dad message on Santa Radio, featuring the real voice of Guy Harris.",
   alternates: { canonical: "https://www.santaguy.co.uk/santa-guy-message" },
   openGraph: {
-    title: "Santa Message | Order a Christmas Santa call today",
+    title: "Personalised Santa Messages | SantaGuy",
     description:
-      "Guy Harris, the UK's most recognisable Santa voice, delivers personalised Santa messages and Santa calls that delight children and adults alike.",
+      "Make a free personalised message from Santa or choose a bespoke Kids or Dad message on Santa Radio, featuring the real voice of Guy Harris.",
     url: "https://www.santaguy.co.uk/santa-guy-message",
     type: "website",
     locale: "en_GB",
@@ -32,9 +32,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Santa Message | Order a Christmas Santa call today",
+    title: "Personalised Santa Messages | SantaGuy",
     description:
-      "Guy Harris, the UK's most recognisable Santa voice, delivers personalised Santa messages and Santa calls that delight children and adults alike.",
+      "Make a free personalised message from Santa or choose a bespoke Kids or Dad message on Santa Radio, featuring the real voice of Guy Harris.",
     images: ["https://www.santaguy.co.uk/santa-guy-logo-og.png"],
     site: "@voiceoverman",
     creator: "@voiceoverman",
@@ -45,9 +45,9 @@ const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: "Personalised Santa Messages",
-  serviceType: "Personalised Santa Messages / Santa Calls",
+  serviceType: "Personalised Santa Messages",
   description:
-    "Guy Harris, the UK's most recognisable Santa voice, delivers personalised Santa messages and Santa calls that delight children and adults alike.",
+    "Make a free personalised message from Santa or choose a bespoke Kids or Dad message on Santa Radio, featuring the real voice of Guy Harris.",
   url: "https://www.santaguy.co.uk/santa-guy-message",
   provider: {
     "@type": "Person",
@@ -89,8 +89,9 @@ export default function SantaMessagePage() {
 
       <Hero
         title="Personalised Santa Messages"
-        subtitle="Bespoke video messages from the real voice of Santa, 2 films to choose from. North Pole Tour and Fix the Sleigh. Your children's name is spoken by Santa. Not using AI."
-        primaryCTA={{ label: "Enquire About Santa Messages", href: "/contact-santa-guy" }}
+        subtitle="Make a free message with their name, or choose a bespoke message for Kids or Dad. Both feature the real voice of Santa, recorded by Guy Harris."
+        primaryCTA={{ label: "Make a free Santa message", href: "https://www.santaradio.co.uk/free-santa-message" }}
+        secondaryCTA={{ label: "Explore bespoke Kids and Dad messages", href: "https://www.santaradio.co.uk/bespoke-santa-messages" }}
         compact
       />
 
@@ -104,47 +105,20 @@ export default function SantaMessagePage() {
               <div className="mt-4 w-16 h-1 bg-santa-red rounded-full" />
               <div className="mt-6 space-y-4 text-gray-600 leading-relaxed">
                 <p>
-                  Imagine receiving a personalised video message with the real Voice of Santa, the same
-                  voice trusted by the BBC, ITV, and the UK&apos;s biggest brands. That&apos;s exactly what
-                  Festive Studio delivers.
+                  Make a free personalised message on SantaRadio.co.uk. Choose a recorded name, then
+                  download the message as a video or audio greeting to share.
                 </p>
                 <p>
-                  Take a tour of the North Pole or join in the catchy song Fix the Sleigh. The videos
-                  can be downloaded in minutes after your personalisation.
-                </p>
-                <p>
-                  Or for something even quicker a{" "}
-                  <a
-                    href="https://festivestudio.com/store/santa-radio"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-santa-red hover:text-santa-red-dark font-medium"
-                  >
-                    personalised Audio Message
-                  </a>
-                  . Custom build a message to your child from over 12,000 names available. Download in
-                  seconds and share on social media.
-                </p>
-                <p>
-                  If you are looking for a truly memorable gift for someone close to you, then a
-                  personalised Santa Video or Audio message is the premium choice.
+                  For something more personal, choose a bespoke message. Tell Santa what the kids
+                  are proud of, or give Dad a festive surprise the whole family can laugh at.
                 </p>
               </div>
               <div className="mt-8 flex flex-wrap gap-4">
-                <a
-                  href="https://festivestudio.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-santa-red text-white font-semibold rounded-lg hover:bg-santa-red-dark transition-colors"
-                >
-                  <ExternalLink size={16} />
-                  Enquire About Festive Studio
-                </a>
                 <Link
                   href="/contact-santa-guy"
                   className="inline-flex items-center gap-2 px-6 py-3 border-2 border-gray-200 text-gray-700 font-semibold rounded-lg hover:border-santa-red hover:text-santa-red transition-colors"
                 >
-                  Enquire Directly
+                  Enquire about commercial Santa voiceover
                 </Link>
               </div>
             </div>
@@ -177,8 +151,8 @@ export default function SantaMessagePage() {
                 icon: CalendarDays,
               },
               {
-                title: "Costs",
-                description: "Audio messages from £3, Video messages from £10 and Custom bespoke messages please enquire and lets make it a magical Christmas.",
+                title: "Free and bespoke options",
+                description: "Start with a free message or see the current bespoke options and prices on Santa Radio.",
                 icon: PoundSterling,
               },
             ].map((item) => (
@@ -210,8 +184,9 @@ export default function SantaMessagePage() {
 
       <CTASection
         title="Ready to Order a Personalised Santa Message?"
-        description={<>Visit Festive Studio to create your bespoke Father Christmas video, from the UK&apos;s best{" "}<a href="https://www.voiceoverguy.co.uk/voice-of-santa-guy-harris" target="_blank" rel="noopener noreferrer" className="text-white underline hover:text-gray-200 transition-colors">Voice of Santa</a>.</>}
-        primaryCTA={{ label: "Enquire About Santa Messages", href: "/contact-santa-guy" }}
+        description="Create a free message or explore the bespoke options on SantaRadio.co.uk."
+        primaryCTA={{ label: "Make a free Santa message", href: "https://www.santaradio.co.uk/free-santa-message" }}
+        secondaryCTA={{ label: "Explore bespoke Kids and Dad messages", href: "https://www.santaradio.co.uk/bespoke-santa-messages" }}
       />
     </>
   );
